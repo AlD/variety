@@ -71,7 +71,7 @@ detect_desktop() {
 }
 
 wlroots_set() {
-    if pgrep -x noctalia >/dev/null 2>&1; then
+    if command -v noctalia >/dev/null 2>&1 && noctalia msg status >/dev/null 2>&1; then
         noctalia msg wallpaper-set "$WP"
     elif pgrep wpaperd --quiet; then
         wpaperctl set "$WP"
