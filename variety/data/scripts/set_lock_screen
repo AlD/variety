@@ -31,6 +31,10 @@ elif [ "$DE" == "gnome" ] || [ "$DE" == "unity" ] || [ "$DE" == "budgie" ]; then
     if [ "$(gsettings get org.gnome.desktop.screensaver picture-options)" == "'none'" ]; then
         gsettings set org.gnome.desktop.screensaver picture-options 'zoom'
     fi
+elif pgrep -x noctalia >/dev/null 2>&1; then
+    # Noctalia shell (niri, hyprland, sway, etc.)
+    toml_wp=$(jq -n --arg p "$WP" '$p') || exit $?
+    noctalia msg config-set lockscreen.wallpaper "$toml_wp" || exit $?
 else
     echo "Unsupported desktop for automatic lock screen changing"
     exit 1
